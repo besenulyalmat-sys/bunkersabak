@@ -271,7 +271,8 @@ body[data-th=alarm]{--bg:#211010;--bg2:#170a0a;--card:#341818;--card2:#3f1d1d;--
 body{background:radial-gradient(ellipse at 50% 0,#ffffff10,transparent 60%),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 32px),var(--bg)}
 body[data-th=alarm]{animation:alarm 2.4s ease-in-out infinite}
 @keyframes alarm{50%{box-shadow:inset 0 0 160px #ff2a1a40}}
-.hz{height:16px;background:repeating-linear-gradient(-45deg,var(--hz) 0 18px,#111 18px 36px);border-bottom:2px solid #000}
+.hz{height:16px;background:repeating-linear-gradient(-45deg,#00afca 0 18px,#fec50c 18px 36px);border-bottom:2px solid #000}
+.fnbox{display:grid;gap:6px;background:#0d1012;border-radius:4px;padding:10px 14px;font-size:clamp(14px,1vw,16px);line-height:1.35}
 .phone .hz{position:sticky;top:0;z-index:5;height:12px}
 h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:.01em}
 .orn{color:var(--hz)}
@@ -415,18 +416,19 @@ function makeBG(kind){
   g.globalAlpha=.16;g.fillStyle='#fff6c8';g.beginPath();g.moveTo(150,0);g.lineTo(110,170);g.lineTo(215,170);g.lineTo(170,0);g.fill();g.globalAlpha=1;
   for(let x=10;x<PW;x+=22){R(x,166,14,14,'#1d0a0e');R(x+3,160,8,8,'#1d0a0e');}
  }else if(kind==='bunker'){
-  R(0,0,PW,122,'#5b6461');for(let x=0;x<PW;x+=32)R(x,0,1,122,'#4f5755');R(0,44,PW,1,'#4f5755');R(0,84,PW,1,'#4f5755');
-  R(0,6,PW,5,'#8a6f4a');R(0,13,PW,3,'#6e7a7a');
-  for(const x of [60,160,260]){R(x-6,18,12,4,'#2b2b2b');R(x-4,22,8,3,'#ffe9a8');g.globalAlpha=.1;g.fillStyle='#fff6c8';g.beginPath();g.moveTo(x-4,25);g.lineTo(x-42,122);g.lineTo(x+42,122);g.lineTo(x+4,25);g.fill();g.globalAlpha=1;}
-  R(134,30,52,66,'#3c4341');R(138,34,44,58,'#7b8583');R(142,38,36,50,'#6a7371');R(158,52,4,22,'#c9a227');R(149,61,22,4,'#c9a227');
-  g.fillStyle='#ffcf5c';g.font='bold 8px monospace';g.fillText('B-12',150,28);
-  R(8,52,62,4,'#6b4a2b');R(8,84,62,4,'#6b4a2b');R(8,48,62,4,'#c9d4dc');R(8,80,62,4,'#c9d4dc');R(14,46,14,4,'#f4f4f4');R(14,78,14,4,'#f4f4f4');R(8,48,3,70,'#4a3a2a');R(67,48,3,70,'#4a3a2a');
+  R(0,0,PW,122,'#d9d0b8');R(0,0,PW,6,'#b9b09a');R(0,8,PW,3,'#8f9a9a');for(let x=0;x<PW;x+=40)R(x,7,4,5,'#6f7a7a');
+  for(const x of [16,254]){R(x,14,52,16,'#3c4a4a');R(x+2,16,48,12,'#a8d8ec');R(x+2,24,48,4,'#6fae5a');R(x+25,16,2,12,'#3c4a4a');}
+  for(const x of [60,160,260]){R(x-6,12,12,3,'#2b2b2b');g.globalAlpha=.08;g.fillStyle='#fff6c8';g.beginPath();g.moveTo(x-4,15);g.lineTo(x-42,122);g.lineTo(x+42,122);g.lineTo(x+4,15);g.fill();g.globalAlpha=1;}
+  R(112,20,96,15,'#1f4e79');R(114,22,92,11,'#2a64a0');g.fillStyle='#fff';g.font='bold 8px monospace';g.fillText('B-12 ҚОЛДАУ ОРТАЛЫҒЫ',116,30);
+  R(136,40,48,76,'#5b3a22');R(139,43,42,73,'#8d5a32');R(143,48,34,26,'#7a4a28');R(143,80,34,30,'#7a4a28');R(174,78,3,3,'#e2b33c');
+  R(8,40,66,44,'#7a5532');R(11,43,60,38,'#c99a62');
+  const nc=['#fff7a8','#bfe7ff','#ffc9c9','#c9ffd8','#fff'];for(let i=0;i<8;i++){R(14+(i%4)*14,46+Math.floor(i/4)*17,11,13,nc[i%5]);R(16+(i%4)*14,49+Math.floor(i/4)*17,7,1,'#888');R(16+(i%4)*14,52+Math.floor(i/4)*17,5,1,'#888');}
+  R(82,90,44,5,'#8d5a32');R(84,95,3,21,'#5b3a22');R(121,95,3,21,'#5b3a22');R(94,72,22,16,'#222');R(96,74,18,12,'#3f7fd8');R(98,77,10,1,'#d9ecff');R(98,80,7,1,'#d9ecff');R(103,88,4,2,'#222');
   R(232,40,76,3,'#6b4a2b');R(232,66,76,3,'#6b4a2b');R(232,92,76,3,'#6b4a2b');
-  const cc=['#d8453b','#f6c445','#4fa87a','#3f7fd8'];for(let i=0;i<8;i++){R(235+i*9,30,6,10,cc[i%4]);R(235+i*9,56,6,10,cc[(i+1)%4]);}
-  R(236,80,22,12,'#8a6f4a');R(262,80,22,12,'#8a6f4a');R(240,84,14,2,'#5a4630');
-  R(84,60,30,40,'#2f3a3a');R(88,64,22,14,'#1d2a2a');R(90,66,18,10,'#3fbf7f');R(92,70,8,1,'#d9ffe9');R(88,82,6,3,'#d8453b');R(98,82,6,3,'#f6c445');
-  for(let x=0;x<PW;x+=12){R(x,116,6,6,'#f6c445');R(x+6,116,6,6,'#2b2b2b');}
-  R(0,122,PW,58,'#3d4442');for(let y=122;y<PH;y+=10)R(0,y,PW,1,'#353b3a');for(let x=0;x<PW;x+=20)R(x,122,1,58,'#353b3a');
+  const cc=['#d8453b','#f6c445','#4fa87a','#3f7fd8'];for(let i=0;i<8;i++){R(235+i*9,30,6,10,cc[i%4]);R(235+i*9,56,6,10,cc[(i+1)%4]);R(235+i*9,82,6,10,cc[(i+2)%4]);}
+  R(204,100,14,16,'#c0623a');R(208,86,3,14,'#3f8a4f');R(212,82,3,18,'#4fa86a');R(203,90,6,3,'#4fa86a');R(214,88,6,3,'#4fa86a');
+  R(0,116,PW,6,'#8a6f4a');
+  R(0,122,PW,58,'#a9b2ae');for(let y=122;y<PH;y+=12)R(0,y,PW,1,'#98a19d');for(let x=0;x<PW;x+=24)R(x,122,1,58,'#98a19d');
  }
  BGC[kind]=c;return c;
 }
@@ -557,57 +559,65 @@ class Stage{
  skip(){this.fast=true;}
 }
 
-/* ======================= БУНКЕР: МАЗМҰН ======================= */
-/* Карточкалар: [мәтін, тегтер]. Тегтер соңғы сынақтарда есептеледі. */
+/* ======================= 26-ТАҚЫРЫП: МАЗМҰН ======================= */
+/* Карточкалар: [мәтін, тегтер]. adv — эдвайзер, tut — тьютор, cur — куратор функциясы. */
 const PROF=[
- ['Хирург',['med']],['Мейірбике',['med']],['Фармацевт',['med']],['Ветеринар',['med','food']],['Құтқарушы',['med']],
- ['Агроном',['food']],['Аспаз',['food']],['Биолог',['food']],['Фермер',['food']],
- ['Электрик',['tech']],['Инженер-механик',['tech']],['Сантехник',['tech']],['Химик',['tech','med']],
- ['Құрылысшы',['build']],['Сәулетші',['build']],['Геолог',['build']],
- ['Мұғалім',['edu']],['Тарихшы',['edu']],['Психолог',['mediator']],['Заңгер',['mediator']],
- ['Бағдарламашы',['digital']],['SMM-менеджер',['digital']],['Блогер',[]],['Банкир',[]],['Әнші',['morale']],
- ['Фитнес-жаттықтырушы',[]],['Ұшқыш',[]],['Дизайнер',[]],['Журналист',[]],['Экономист',[]]];
+ ['Эдвайзер',['adv']],['Аға эдвайзер',['adv','lead']],['Офис-регистратор',['adv','digital']],['Деканат әдіскері',['adv']],['Халықаралық бөлім маманы',['adv']],
+ ['Тьютор',['tut']],['Тьютор-магистрант',['tut']],['Оқытушы, PhD',['tut']],['Профессор',['tut']],['Ментор-түлек',['tut']],
+ ['Куратор',['cur']],['Тәрбие ісі жөніндегі маман',['cur']],['Жатақхана меңгерушісі',['cur']],['Әлеуметтік педагог',['cur','care']],['Мәдени іс-шара ұйымдастырушысы',['cur','morale']],
+ ['Психолог',['care','mediator']],['Заңгер',['mediator']],['Карьера орталығының маманы',['career']],['HR-маман',['lead']],['Студкеңес төрағасы (4-курс)',['lead']],
+ ['IT-маман (LMS әкімшісі)',['digital']],['SMM-менеджер',['digital']],['Деректер аналитигі',['digital']],['Кітапханашы',[]],['Спорт нұсқаушысы',['morale']],
+ ['Бухгалтер',[]],['Күзет қызметінің басшысы',[]],['Блогер-түлек',[]],['Ректордың кеңесшісі',[]],['Шаруашылық бөлімінің маманы',[]]];
 const SOFT=[
- ['Жанжалды бітістіре алады',['mediator']],['Тыңдай біледі, адамдар оған сенеді',['mediator']],['Эмпатиясы жоғары, біреудің ауыр күнін бірден сезеді',['mediator']],
+ ['Жанжалды бітістіре алады',['mediator']],['Тыңдай біледі, студенттер оған сенеді',['care']],['Эмпатиясы жоғары: студенттің ауыр күнін бірден сезеді',['care','mediator']],
  ['Ұйымдастыру қабілеті күшті',['lead']],['Сендіре біледі — кез келген адамды көндіреді',['lead']],['Табиғи көшбасшы, бірақ қарсы пікірді көтере алмайды',['lead','toxic']],
  ['Командада жұмыс істеуді жақсы көреді',['team']],['Дағдарыста мүлде сабыр сақтайды',['calm']],['Шығармашыл: тығырықтан жаңа жол табады',['creative']],
- ['Әзілімен бәрінің көңілін көтереді',['morale']],['Өте ашушаң, жиі айқайлайды',['toxic']],['Өтірікті жиі айтады',['toxic']],
- ['Сынға мүлде төзбейді',['toxic']],['Жалғыз жұмыс істегенді ұнатады',['lone']],['Шешім қабылдай алмайды',[]],['Жауапкершіліктен қашады',['toxic']]];
+ ['Әзілімен бәрінің көңілін көтереді',['morale']],['Өте ашушаң, студентке дауыс көтереді',['toxic']],['Уәде береді де, ұмытып кетеді',['toxic']],
+ ['Сынға мүлде төзбейді',['toxic']],['Бәрін өзі шешеді — студентке таңдау қалдырмайды',['toxic']],['Жалғыз жұмыс істегенді ұнатады',['lone']],['Жауапкершіліктен қашады: «бұл менің міндетім емес»',['toxic']]];
 const LEARN=[
- ['Жыл сайын жаңа бір нәрсе үйренеді','+'],['Үш тілді өз бетімен үйренген','+'],['Онлайн-курстардың «жинаушысы» — 40 сертификат','+'],
- ['Қатесінен тез сабақ алады','+'],['Кез келген жаңа құралды бір күнде меңгереді','+'],['Кітапсыз бір күн өткізбейді','+'],
- ['Соңғы рет 2030 жылы оқыған: «Мен бәрін білемін»','-'],['Жаңа технологиядан қорқады','-'],['Тек нұсқаулықпен ғана жұмыс істей алады','-'],
- ['«Менің жасымда үйренудің қажеті жоқ» дейді','-'],['Тек өз мамандығына қатыстысын ғана оқиды','0'],['Үйренуге құштар, бірақ тез жалығады','0']];
+ ['Жыл сайын біліктілігін арттырады','+'],['Студенттерден де үйренуге дайын','+'],['Онлайн-курстардың «жинаушысы» — 40 сертификат','+'],
+ ['Қатесінен тез сабақ алады','+'],['Кез келген жаңа платформаны бір күнде меңгереді','+'],['Кітапсыз бір күн өткізбейді','+'],
+ ['Біліктілігін соңғы рет 2009 жылы арттырған: «Мен бәрін білемін»','-'],['Жаңа технологиядан қорқады, Platonus-ты қағазға басып алады','-'],['Тек нұсқаулықпен ғана жұмыс істей алады','-'],
+ ['«Менің жасымда үйренудің қажеті жоқ» дейді','-'],['Тек өз пәніне қатыстысын ғана оқиды','0'],['Үйренуге құштар, бірақ тез жалығады','0']];
 const FACT=[
- ['Рюкзагында аптечка бар',['med']],['Бірінші көмек курсын бітірген',['med']],['Рюкзагында тұқым қоры бар',['food']],['Ауылда өскен — мал мен егінді біледі',['food']],
- ['Құралдар жинағын ала келген',['tech']],['Радиоқабылдағышы бар',['tech']],['Бұрын бункер жобасына қатысқан',['build']],['Балаларға арналған оқулықтарды ала келген',['edu']],
- ['Демікпесі бар — дәрісіз қиналады',['sick']],['Шаңға қатты аллергиясы бар',['sick']],['Жабық кеңістіктен қорқады (клаустрофобия)',['risk']],['Түнде қатты қорылдайды — ешкім ұйықтай алмайды',['risk']],
- ['Ешнәрсеге таңғалмайды, ешқашан абыржымайды',['calm']],['Екі қолмен бірдей жаза алады',[]],['Төрт түрлі тамақ жасай алады — бәрі макарон',[]],['Шахматтан аудан чемпионы',[]]];
-const LAYERS=[['h','Мамандық'],['s','Мінез · soft skill'],['l','Оқуға көзқарас'],['f','Ерекше факт']];
-const LCOUNT=r=>r>=3?4:r>=2?2:r>=1?1:0;
+ ['Кредиттік жүйе ережелерін жатқа біледі',['adv']],['Бұрын тіркеу офисінде істеген — Platonus-тың бар құпиясын біледі',['adv']],
+ ['Өзі де студент кезінде академиялық қарызын жапқан — қалай оқу керегін біледі',['tut']],['Аптасына екі рет тегін консультация береді',['tut']],
+ ['Ата-аналармен тіл табыса біледі',['cur']],['Төрт жыл жатақханада тұрған — оның өмірін жақсы біледі',['cur']],['Топтағы әр студенттің атын бірінші күні жаттап алады',['cur']],
+ ['Ірі компаниялармен байланысы бар',['career']],['2000 студенті бар Telegram-канал жүргізеді',['digital']],
+ ['Студенттерге түнгі 23:00-де хабарлама жазады',['risk']],['Студенттің жеке деректерін топтық чатқа жіберіп қойған',['risk']],['Аптасына тек үш күн ғана жұмыс істей алады',['risk']],
+ ['«Бағаны досына қояды» деген қауесет бар',['toxic']],['Ешнәрсеге таңғалмайды, ешқашан абыржымайды',['calm']],['Кураторлық сағатта домбыра тартады',['morale']],['Әр жиналысқа 15 минут кешігеді',[]]];
+const LAYERS=[['h','Лауазым'],['s','Мінез · soft skill'],['l','Оқуға көзқарас'],['f','Ерекше факт']];
+const LCOUNT=r=>Math.min(Math.max(r,0),4);
 const TEAMS2=[{name:'Күн',c:'#ffcf5c'},{name:'Ай',c:'#9fc8ff'}];
-const EVENTS=[
- {id:'epi',name:'Эпидемия',d:'Бункерде белгісіз ауру тарады.',need:'Дәрігер немесе дәрі-дәрмек',tag:'med',
-  test:c=>c.med>=1+Math.floor(c.sick/2),ok:'Маған сеніңдер — емдеймін!'},
- {id:'food',name:'Азық таусылды',d:'Консерва қоры бір айда бітті. Енді тамақты өздерің өсіру керек.',need:'Агроном, аспаз немесе тұқым',tag:'food',
-  test:c=>c.food>=1,ok:'Тұқым бар — теплица жасаймыз!'},
- {id:'gen',name:'Генератор сынды',d:'Жарық та, ауа тазартқыш та тоқтап қалды.',need:'Техниканы білетін адам немесе құрал',tag:'tech',
-  test:c=>c.tech>=1,ok:'Генераторды мен жөндеймін!'},
- {id:'wall',name:'Қабырға жарылды',d:'Жер сілкінісінен кейін бункердің қабырғасы сызат берді.',need:'Құрылысшы, сәулетші немесе геолог',tag:'build',
-  test:c=>c.build>=1,ok:'Қабырғаны бекітеміз — мен білемін қалай!'},
- {id:'war',name:'Ішкі жанжал',d:'Тар бункерде ашу-ыза жарылды: екі адам төбелесудің аз-ақ алдында.',need:'Келісімге келтіре алатын адам, ашушаңдар аз болуы керек',tag:'mediator',
-  test:c=>c.mediator>=1&&(c.toxic+c.risk)<=c.mediator+c.calm+1,ok:'Тоқтаңдар! Отырып, сабырмен сөйлесейік.'},
- {id:'new',name:'Жаңа әлем',d:'5 жылдан кейін әлем өзгерді: ескі мамандықтардың көбі жарамсыз, бәрін қайта үйрену керек.',need:'Үйренуге дайын адамдар көп болуы керек',tag:'learn+',
-  test:c=>c['learn+']>=Math.ceil(c.n/3)&&c['learn-']<=c['learn+'],ok:'Мен мұны бұрын білмейтінмін — бірақ үйренемін!'},
- {id:'kids',name:'Жаңа ұрпақ',d:'Бункерде балалар дүниеге келді. Оларды оқыту керек — мектеп жоқ.',need:'Мұғалім, тарихшы немесе оқулықтар',tag:'edu',
-  test:c=>c.edu>=1,ok:'Сабақты ертеңнен бастаймыз!'}
-];
-const STORY=['2050 жыл. Алып күн дауылы бүкіл әлемде электр мен интернетті өшірді.','Цифрлық білімнің бәрі жоғалды. Сыртта өмір сүру мүмкін емес.','Қаланың астында — B-12 бункері. Орын бәріне жетпейді. Кім кіреді — соны сендер шешесіңдер.'];
-const RULES=['Екі жасырын команда бар: <b>Күн</b> және <b>Ай</b>. Бункерде қай команданың адамы көп қалса — сол жеңеді.',
- '11 және одан көп ойыншы болса, әркім өз командасынан <b>бір ғана</b> адамды біледі. Ол сені білмеуі мүмкін.',
- 'Кімнің қай командада екенін сұрауға, айтуға, ымдауға <b>болмайды</b>. Бұзған адам бірден бункерден шығарылады.',
- 'Әр раундта карточкаңның бір қабаты ашылады. Өзіңнің бункерге пайдалы екеніңді дәлелде, сосын — жасырын дауыс беру.',
- 'Соңында бункерді сынақтар күтіп тұр. Бункер аман қалмаса — <b>бәрі ұтылады</b>, командасына қарамастан.'];
+const FN={adv:{n:'Эдвайзер',c:'#7fd6a8',d:'академиялық кеңесші: пән таңдауға, жеке оқу жоспарын (ЖОЖ) құруға көмектеседі; кредит, GPA, тіркелу, академиялық ұтқырлық ережесін түсіндіреді.'},
+ tut:{n:'Тьютор',c:'#9fc8ff',d:'оқу процесінің жетекшісі: өзіндік жұмысты (СӨЖ) бағыттайды, жеке білім траекториясын сүйемелдейді, «оқуды үйренуге» үйретеді.'},
+ cur:{n:'Куратор',c:'#ffb07a',d:'академиялық топтың тәрбиешісі: бейімделу, топтың ұйысуы, құндылықтар мен академиялық адалдық, жатақхана, ата-анамен байланыс.'}};
+const fnOf=c=>['adv','tut','cur'].find(t=>PROF[c.h][1].includes(t));
+/* Семестр сынақтары: әр функцияға бір жағдай + бір кездейсоқ */
+const EV_POOLS={
+ adv:[
+  {name:'Тіркелу дедлайны',d:'Элективтерге тіркелуге 2 күн қалды. 1-курстың жартысы жеке оқу жоспарын құра алмай, қате пәндерді таңдап жатыр.',need:'Эдвайзер: пән таңдау мен ЖОЖ',tags:['adv'],test:c=>c.adv>=1,ok:'Кел, ЖОЖ-ыңды бірге құрайық: алдымен міндетті пәндер, сосын элективтер.'},
+  {name:'Грант қаупі',d:'30 студенттің GPA-сы шекті деңгейден төмен түсті — грантынан айырылуы мүмкін. Жазғы семестр ережесін ешкім білмейді.',need:'Эдвайзер: кредит, GPA, жазғы семестр',tags:['adv'],test:c=>c.adv>=1,ok:'Жазғы семестрде екі пәнді қайта алсаң, GPA қалпына келеді.'},
+  {name:'Академиялық ұтқырлық',d:'Бес студент бір семестрге шетелге оқуға кетеді. Қайтып келгенде кредиттері қалай есептеледі — белгісіз.',need:'Эдвайзер немесе халықаралық бөлім',tags:['adv'],test:c=>c.adv>=1,ok:'Learning agreement жасаймыз — кредиттерің түгел есептеледі.'}],
+ tut:[
+  {name:'Сессия алдындағы дүрбелең',d:'Студенттер СӨЖ-ді мүлде орындамаған: өз бетімен оқуды, уақытты жоспарлауды білмейді.',need:'Тьютор: өзіндік жұмыс пен оқу дағдысы',tags:['tut'],test:c=>c.tut>=1,ok:'Апталық жоспар құрайық — әр күнге бір кішкентай мақсат.'},
+  {name:'Жеке траектория',d:'Талантты студент мамандығымен қатар IT-minor оқығысы келеді, бірақ жүктемеден қорқады.',need:'Тьютор мен эдвайзер бірге',tags:['tut','adv'],test:c=>c.tut>=1&&c.adv>=1,ok:'Траекторияңды бірге саламыз — сен үлгересің.'},
+  {name:'Артта қалған топ',d:'Шағын ауыл мектебінен келген студенттер бірінші модульде математикадан құлады.',need:'Тьютор: қосымша консультация, жеке қолдау',tags:['tut'],test:c=>c.tut>=1,ok:'Әр сейсенбі сайын консультация — нөлден бастаймыз.'}],
+ cur:[
+  {name:'Бірінші курс бейімделуі',d:'Қыркүйектің соңы. Басқа қаладан келген студенттер үйін сағынып, сабаққа келмей жүр. Топта ешкім бір-бірін танымайды.',need:'Куратор: топты біріктіру, бейімделу',tags:['cur'],test:c=>c.cur>=1,ok:'Сенбіде бүкіл топпен тауға шығамыз — танысайық!'},
+  {name:'Жатақханадағы жанжал',d:'Жатақханада екі бөлме төбелесудің аз-ақ алдында. Ата-аналар деканатқа шағым жазды.',need:'Куратор + келісімге келтіретін адам, ашушаңдар аз болсын',tags:['cur','mediator'],test:c=>c.cur>=1&&(c.toxic+c.risk)<=c.mediator+c.calm+c.care+1,ok:'Отырып сөйлесейік — әрқайсыңды тыңдаймын.'},
+  {name:'Плагиат дауы',d:'Топтағы курстық жұмыстардың жартысы AI-дан көшірілген. Студенттер «бәрі солай істейді» дейді.',need:'Куратор: академиялық адалдық, құндылықтар',tags:['cur'],test:c=>c.cur>=1,ok:'Келіңдер, AI-ды адал қолдану ережесін бірге жазайық.'}],
+ wild:[
+  {name:'Цифрлық реформа',d:'Университет жаңа LMS пен AI-көмекшіге көшті. Ескі нұсқаулықтар жарамсыз — бәрі қайта үйренуі керек.',need:'Үйренуге дайын адамдар — кемінде үштен бірі',tags:['learn+'],test:c=>c['learn+']>=Math.ceil(c.n/3)&&c['learn-']<=c['learn+'],ok:'Мен мұны бұрын білмейтінмін — бірақ үйренемін!'},
+  {name:'«Оқуды тастаймын»',d:'Үздік студент кенет «бәрін тастаймын» деді. Ол ешкімге сенбейді, ешкіммен сөйлескісі келмейді.',need:'Эмпатиясы бар адам немесе психолог',tags:['care'],test:c=>c.care>=1,ok:'Асықпа. Мен тыңдаймын — не болғанын айтшы.'},
+  {name:'Орталық ішіндегі дау',d:'Эдвайзер, тьютор, куратор бір-бірінің жұмысына араласып, «бұл менің міндетім емес» деп дауласты.',need:'Функцияларды бөлетін көшбасшы, уытты мінез аз болсын',tags:['lead','mediator'],test:c=>(c.lead+c.mediator)>=1&&c.toxic<=c.mediator+c.calm+1,ok:'Әркім өз функциясын жазсын — сосын бір-бірімізге көмектесеміз.'},
+  {name:'Тағылымдама',d:'3-курстың 60 студентіне өндірістік практика базасы табылмады.',need:'Карьера орталығы немесе байланысы бар адам',tags:['career'],test:c=>c.career>=1,ok:'Үш компаниямен келісім бар — ертең қол қоямыз.'}]};
+const STORY=['Қыркүйек. Университетке 600 бірінші курс студенті келді.','Ректорат жертөледегі B-12 кабинетінде «Студенттерді қолдау орталығын» ашты. Студенттер оны бірден «бункер» деп атады.','Бірақ штат — үміткерлердің тек жартысына. Кім эдвайзер, тьютор, куратор болып қалады — соны сендер шешесіңдер.'];
+const RULES=['Екі жасырын кафедра бар: <b>Күн</b> және <b>Ай</b>. Әрқайсысы орталыққа өз адамын өткізгісі келеді. Штатта қай кафедраның адамы көп қалса — сол жеңеді.',
+ '11 және одан көп ойыншы болса, әркім өз кафедрасынан <b>бір ғана</b> адамды біледі. Ол сені білмеуі мүмкін.',
+ 'Кімнің қай кафедрада екенін сұрауға, айтуға, ымдауға <b>болмайды</b>. Бұзған адам бірден шығарылады.',
+ '<b>1-раунд — танысу:</b> тек лауазым ашылады, дауыс берілмейді. <b>2, 3, 4-раундта</b> тағы бір қабат ашылады, сосын жасырын дауыс.',
+ 'Соңында орталықты бір семестр күтеді: эдвайзерге, тьюторға, кураторға арналған нақты жағдайлар. 4 сынақтың кемінде 3-еуінен өтпесе — <b>бәрі ұтылады</b>.'];
 const CAST={};
 const HAIRS=['#151515','#3b2416','#5a3420','#2a1a10','#6b3b1f','#4a3a33','#8a5a2a'];
 const TOPS=['#d8453b','#3f7fd8','#8e5fd0','#f6c445','#4fa87a','#7d8590','#ff8a3d','#2f9fb0','#c94f8a','#6b8e23'];
@@ -617,7 +627,7 @@ function look(pid,name,role){const h=hsh(pid+name),h2=hsh(name+'#'+pid);CAST[pid
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const cardText=(c,k)=>k==='h'?PROF[c.h][0]+' · '+c.hy+' жыл тәжірибе':k==='s'?SOFT[c.s][0]:k==='l'?LEARN[c.l][0]:FACT[c.f][0];
 function tagsOf(c){const t=[...PROF[c.h][1],...SOFT[c.s][1],...FACT[c.f][1]];t.push('learn'+LEARN[c.l][1]);return t;}
-function counts(cards){const c={n:cards.length,med:0,food:0,tech:0,build:0,edu:0,mediator:0,toxic:0,risk:0,calm:0,sick:0,'learn+':0,'learn-':0,'learn0':0};cards.forEach(cd=>tagsOf(cd).forEach(t=>{if(t in c)c[t]++;}));return c;}
+function counts(cards){const c={n:cards.length,adv:0,tut:0,cur:0,care:0,lead:0,career:0,mediator:0,toxic:0,risk:0,calm:0,'learn+':0,'learn-':0,'learn0':0};cards.forEach(cd=>tagsOf(cd).forEach(t=>{if(t in c)c[t]++;}));return c;}
 const TH2={setup:'base',lobby:'base',intro:'bk',talk:'bk',vote:'bk',count:'bk',out:'bk',test:'alarm',final:'base'};
 const setTh2=ph=>{document.body.dataset.th=TH2[ph]||'base';};
 const timeFmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
@@ -631,7 +641,7 @@ function landing(){
  app.innerHTML=`${band(50)}<div class="landing"><div class="box">
   <svg width="90" height="45" class="orn"><use href="#orn"/></svg>
   <h1>Бункер <em>B-12</em></h1>
-  <p class="mut" style="font-size:20px">Жасырын командалар · hard & soft skills · өмір бойы оқу · 15–20 минут</p>
+  <p style="font-size:22px;margin:-6px 0 0">Студенттерді қолдау орталығы: кім штатта қалады?</p><p class="mut" style="font-size:18px">Эдвайзер · тьютор · куратор · жасырын кафедралар · 20–25 минут</p>
   <div class="roles"><button class="btn" id="asHost">Мен — оқытушы (тақта)</button><button class="ghost btn" id="asPlay">Мен — студент</button></div>
   ${location.protocol==='file:'?'<p class="err">Бет компьютерден ашылды. Студенттер телефонмен қосылуы үшін оны интернетке жариялаңыз (мысалы, GitHub Pages).</p>':''}
  </div></div>`;
@@ -691,9 +701,9 @@ function host(){
  /* ---- ойын логикасы ---- */
  function startGame(){
   const ps=shuffle(P().filter(p=>!p.late));if(ps.length<2)return;
-  const H=shuffle(PROF.map((_,i)=>i)),So=shuffle(SOFT.map((_,i)=>i)),L=shuffle(LEARN.map((_,i)=>i)),F=shuffle(FACT.map((_,i)=>i));
+  const H0=shuffle(PROF.map((_,i)=>i)),key=['adv','tut','cur'].map(t=>H0.find(i=>PROF[i][1].includes(t))),H=[...key,...H0.filter(i=>!key.includes(i))],So=shuffle(SOFT.map((_,i)=>i)),L=shuffle(LEARN.map((_,i)=>i)),F=shuffle(FACT.map((_,i)=>i));
   ps.forEach((p,i)=>{p.team=i%2;p.alive=true;p.out=null;p.votes={};
-   p.card={h:H[i%H.length],hy:1+Math.floor(Math.random()*20),s:So[i%So.length],l:L[i%L.length],f:F[i%F.length]};look(p.pid,p.name,PROF[p.card.h][0]);});
+   p.card={h:H[i%H.length],hy:1+Math.floor(Math.random()*12),s:So[i%So.length],l:L[i%L.length],f:F[i%F.length]};look(p.pid,p.name,PROF[p.card.h][0]);});
   if(ps.length>=11){[0,1].forEach(t=>{const m=shuffle(ps.filter(p=>p.team===t));if(m.length>1)m.forEach((p,i)=>{p.contact=m[(i+1)%m.length].pid;});});}
   else ps.forEach(p=>p.contact=null);
   S.seats=Math.ceil(ps.length/2);S.round=0;S.veto=2;log('Ойын басталды');go('intro');
@@ -706,7 +716,7 @@ function host(){
   S.tally=t;S.ranking=shuffle(Object.keys(t)).sort((a,b)=>t[b]-t[a]);
  }
  function pick(){
-  const k=Math.max(0,Math.ceil((alive().length-S.seats)/(4-S.round)));
+  const k=Math.max(0,Math.ceil((alive().length-S.seats)/(5-S.round)));
   const list=S.ranking.filter(id=>!S.saved.includes(id)&&S.players[id].alive);
   S.pending=list.slice(0,k);
   const last=S.pending.length?S.tally[S.pending[S.pending.length-1]]:null;
@@ -722,14 +732,14 @@ function host(){
   S.pending=S.pending.filter(x=>x!==id);S.toast={name:p.name,t:Date.now()};log(p.name+' ереже бұзғаны үшін шығарылды');
   if(S.phase==='count'){rank();pick();}render();syncAll();}
  function seal(){
-  S.events=shuffle(EVENTS).slice(0,3);S.evi=-1;S.evRes=[];
+  const one=a=>a[Math.floor(Math.random()*a.length)];S.events=[one(EV_POOLS.adv),one(EV_POOLS.tut),one(EV_POOLS.cur),one(EV_POOLS.wild)];S.evi=-1;S.evRes=[];
   const occ=alive();S.occ=occ.map(p=>p.pid);go('test');
  }
  function nextEvent(){
   if(S.evi>=S.events.length-1){finish();return;}
   S.evi++;const ev=S.events[S.evi];const occ=S.occ.map(id=>S.players[id]);const c=counts(occ.map(p=>p.card));
   const ok=occ.length>0&&ev.test(c);
-  const savers=occ.filter(p=>tagsOf(p.card).includes(ev.tag)).map(p=>p.pid);
+  const savers=occ.filter(p=>tagsOf(p.card).some(t=>ev.tags.includes(t))).map(p=>p.pid);
   S.evRes[S.evi]={ok,savers};render();syncAll();
  }
  function finish(){
@@ -737,23 +747,23 @@ function host(){
   const cnt=[0,0];S.occ.forEach(id=>cnt[S.players[id].team]++);
   let win=null;if(surv)win=cnt[0]>cnt[1]?0:cnt[1]>cnt[0]?1:-1;
   let own=0,tot=0;P().forEach(p=>Object.values(p.votes).forEach(v=>{tot++;if(S.players[v]&&S.players[v].team===p.team)own++;}));
-  const useful=P().filter(p=>p.out&&p.out.why==='vote'&&['med','food','tech','build','edu'].some(t=>PROF[p.card.h][1].includes(t))).length;
+  const useful=P().filter(p=>p.out&&p.out.why==='vote'&&fnOf(p.card)).length;
   const voted=P().filter(p=>p.out&&p.out.why==='vote').length;
-  S.result={surv,fails,cnt,win,own,tot,useful,voted};go('final');
+  const fns={adv:0,tut:0,cur:0};S.occ.forEach(id=>{const f=fnOf(S.players[id].card);if(f)fns[f]++;});S.result={surv,fails,cnt,win,own,tot,useful,voted,fns};go('final');
  }
  function advance(){
   const ph=S.phase;
   if(ph==='setup')go('lobby');
   else if(ph==='lobby')startGame();
   else if(ph==='intro')startRound(1);
-  else if(ph==='talk')startVote();
+  else if(ph==='talk'){if(S.round===1)startRound(2);else startVote();}
   else if(ph==='vote')closeVote();
   else if(ph==='count')publish();
-  else if(ph==='out'){if(S.round<3)startRound(S.round+1);else seal();}
+  else if(ph==='out'){if(S.round<4)startRound(S.round+1);else seal();}
   else if(ph==='test')nextEvent();
  }
- const nextLabel=()=>({setup:'Ойыншыларға ашу',lobby:'Ойынды бастау',intro:'1-раунд',talk:alive().length<=S.seats?'Раундты аяқтау':'Дауыс беруді бастау',vote:'Дауысты жабу',count:'Нәтижені жариялау',
-  out:S.round<3?(S.round+1)+'-раунд':'Бункерді жабу',test:S.evi<0?'Бірінші сынақ':S.evi<S.events.length-1?'Келесі сынақ':'Қорытынды'})[S.phase]||'';
+ const nextLabel=()=>({setup:'Ойыншыларға ашу',lobby:'Ойынды бастау',intro:'1-раунд',talk:S.round===1?'2-раунд (1-раундта дауыс жоқ)':alive().length<=S.seats?'Раундты аяқтау':'Дауыс беруді бастау',vote:'Дауысты жабу',count:'Нәтижені жариялау',
+  out:S.round<4?(S.round+1)+'-раунд':'Семестрді бастау',test:S.evi<0?'Бірінші сынақ':S.evi<S.events.length-1?'Келесі сынақ':'Қорытынды'})[S.phase]||'';
  function view(p){
   const v={phase:S.phase,name:p.name,round:S.round,seats:S.seats,alive:alive().length,late:!!p.late};
   if(p.card){v.card=p.card;v.team=p.team;v.contact=p.contact?S.players[p.contact].name:null;v.solo=!p.contact;v.me={alive:p.alive,out:p.out};}
@@ -777,7 +787,7 @@ function host(){
   const c=alive().filter(x=>x.pid!==p.pid);const enemy=c.filter(x=>x.team!==p.team);const pool=Math.random()<.7&&enemy.length?enemy:c;const tg=pool[Math.floor(Math.random()*pool.length)];
   if(tg){p.votes[r]=tg.pid;live();syncAdmin();}},1500+Math.random()*S.cfg.vote*600));}
  /* ---- көрініс ---- */
- const PHN={setup:'Дайындық (құпия экран)',lobby:'Күту залы',intro:'Кіріспе',talk:'Сөз кезеңі',vote:'Жасырын дауыс',count:'Дауыс саналуда',out:'Бункерден тыс',test:'Сынақтар',final:'Қорытынды'};
+ const PHN={setup:'Дайындық (құпия экран)',lobby:'Күту залы',intro:'Кіріспе',talk:'Сөз кезеңі',vote:'Жасырын дауыс',count:'Дауыс саналуда',out:'Штатқа алынбағандар',test:'Сынақтар',final:'Қорытынды'};
  function frame(main,cls,btns){
   if(stage){stage.destroy();stage=null;}setTh2(S.phase);
   app.innerHTML=`${band(70)}<div class="top"><svg width="40" height="20" class="orn"><use href="#orn"/></svg><span class="ttl">Бункер B-12</span>${code?`<span class="code">${code}</span>`:''}<span id="net" style="font-size:14px"></span>
@@ -789,30 +799,30 @@ function host(){
  const mainBtn=()=>`<button class="btn" id="go">${nextLabel()}</button>`;
  const tile=p=>{const n=LCOUNT(S.round);const o=p.out;
   return `<div class="tile ${o?'gone '+o.why:''} ${S.phase==='out'&&(S.outNow||[]).includes(p.pid)?'fresh':''}" style="--tc:${CAST[p.pid]?CAST[p.pid].top:'#888'}">
-   <div class="tn"><img src="${avatarP(p.pid)}" alt=""><b>${esc(p.name)}</b></div>${o?`<span class="stampo">${o.why==='kick'?'ЕРЕЖЕ БҰЗДЫ':'ШЫҚТЫ · '+o.round+'-Р.'}</span>`:''}
-   ${o&&S.phase!=='final'?'':LAYERS.map(([k,l],i)=>`<div class="lr ${i<n?'':'hid'} ${S.phase==='talk'&&((S.round===1&&i===0)||(S.round===2&&i===1)||(S.round===3&&i>=2))?'nw':''}"><span>${l}</span>${i<n?esc(cardText(p.card,k)):'<i class="redact"></i>'}</div>`).join('')}</div>`;};
+   <div class="tn"><img src="${avatarP(p.pid)}" alt=""><b>${esc(p.name)}</b></div>${o?`<span class="stampo">${o.why==='kick'?'ЕРЕЖЕ БҰЗДЫ':'АЛЫНБАДЫ · '+o.round+'-Р.'}</span>`:''}
+   ${o&&S.phase!=='final'?'':LAYERS.map(([k,l],i)=>`<div class="lr ${i<n?'':'hid'} ${S.phase==='talk'&&i===S.round-1?'nw':''}"><span>${l}</span>${i<n?esc(cardText(p.card,k)):'<i class="redact"></i>'}</div>`).join('')}</div>`;};
  const AVP={};
  function avatarP(pid){if(AVP[pid])return AVP[pid];if(!CAST[pid])return '';const c=document.createElement('canvas');c.width=12;c.height=12;drawChar(c.getContext('2d'),CAST[pid],6,23,{pose:'stand'},0,false);AVP[pid]=c.toDataURL();return AVP[pid];}
  function grid(){const ps=P().filter(p=>p.card);const a=ps.filter(p=>p.alive),o=ps.filter(p=>!p.alive);return `<div class="tiles">${a.map(tile).join('')}${o.map(tile).join('')}</div>`;}
- const statBar=()=>`<div class="stat"><span>Бункерде орын: <b>${S.seats}</b></span><span>Үміткерлер: <b>${alive().length}</b></span><span>Ашылды: <b>${LAYERS.slice(0,LCOUNT(S.round)).map(x=>x[1].split(' ·')[0]).join(', ')||'—'}</b></span><span id="clock" class="clock"></span></div>`;
+ const statBar=()=>`<div class="stat"><span>Штатта орын: <b>${S.seats}</b></span><span>Үміткерлер: <b>${alive().length}</b></span><span>Ашылды: <b>${LAYERS.slice(0,LCOUNT(S.round)).map(x=>x[1].split(' ·')[0]).join(', ')||'—'}</b></span><span id="clock" class="clock"></span></div>`;
  function bunkerScene(steps,occ){
   const cast={};const n=occ.length,back=Math.ceil(n/2),front=n-back;
   occ.forEach((id,i)=>{const row=i<back?0:1,k=row?i-back:i,cnt=row?front:back;const x=row?60+(cnt>1?k*(200/(cnt-1)):100):40+(cnt>1?k*(240/(cnt-1)):120);cast[id]={x:Math.round(x),y:row?174:146};});
-  return{title:'Бункер',bg:'bunker',cast,parts:[{steps}]};
+  return{title:'Қолдау орталығы',bg:'bunker',cast,parts:[{steps}]};
  }
  function render(){
   const ph=S.phase;
   if(ph==='setup'){
    frame(`<div class="hero"><div class="kick">Бұл экранды әзірге тақтаға шығармаңыз</div><h1>Хранитель<br><em>панелі</em></h1>
-    <p>Телефоныңызбен оң жақтағы QR-кодты сканерлеңіз. Сол телефонда сіз командаларды, кім кімді білетінін көресіз, ереже бұзғандарды шығарасыз және вето қолданасыз. Тақтада бұл ақпарат ешқашан көрсетілмейді.</p>
+    <p>Телефоныңызбен оң жақтағы QR-кодты сканерлеңіз. Сол телефонда сіз кафедраларды, кім кімді білетінін көресіз, ереже бұзғандарды шығарасыз және вето қолданасыз. Тақтада бұл ақпарат ешқашан көрсетілмейді.</p>
     <div class="count">Хранитель: <b>${S.admin?'қосылды':'күтілуде…'}</b></div></div>
     <div class="qrcard">${ready?`<div id="qr"></div><div class="big" style="font-size:34px">PIN ${pin}</div><small>${esc(adminUrl())}</small>`:`<div id="qr" style="color:#2a5a60;text-align:center">Серверге қосылуда…</div>`}${net?`<p class="err">${esc(net)}</p>`:''}</div>`,'lobby',
     `<span class="mut">Панельге кірген соң — «Ойыншыларға ашу» батырмасын басып, экранды тақтаға шығарыңыз.</span><span class="sp"></span>${ready?mainBtn():''}`);
    if(ready&&typeof QRCode!=='undefined')new QRCode($('#qr'),{text:adminUrl(),width:340,height:340,colorDark:'#1d3a30',colorLight:'#f6f2ea',correctLevel:QRCode.CorrectLevel.M});
   }else if(ph==='lobby'){
    const n=P().length;
-   frame(`<div class="hero"><div class="kick">Практикалық сабақ · 23–24 тақырып</div><h1>Бункер<br><em>B-12</em></h1>
-    <p>Орын — тек жартысына. Екі жасырын команда. Өз пайдаңды дәлелде, өзіңдікілерді байқатпай қорға — бірақ бункер аман қалмаса, бәрі ұтылады.</p>
+   frame(`<div class="hero"><div class="kick">Практикалық сабақ · 26-тақырып · Эдвайзер, тьютор, куратор</div><h1>Бункер<br><em>B-12</em></h1>
+    <p>Университет «Студенттерді қолдау орталығын» ашады, бірақ штат — тек жартысына. Екі жасырын кафедра. Өз пайдаңды дәлелде, өзіңдікілерді байқатпай қорға — бірақ орталық семестрге шыдамаса, бәрі ұтылады.</p>
     <div class="cfg"><div class="seg"><span>Сөз кезеңі, сек:</span>${[60,90,120].map(v=>`<button class="${S.cfg.talk===v?'on':''}" data-k="talk" data-v="${v}">${v}</button>`).join('')}</div>
     <div class="seg"><span>Дауыс беру, сек:</span>${[30,40,60].map(v=>`<button class="${S.cfg.vote===v?'on':''}" data-k="vote" data-v="${v}">${v}</button>`).join('')}</div>
     <div class="est" id="est"></div></div>
@@ -823,43 +833,45 @@ function host(){
    app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.cfg[b.dataset.k]=+b.dataset.v;render();});
    $('#bb').onclick=()=>addBots(5);
   }else if(ph==='intro'){
-   frame(`<div><div class="stagebox" id="stage"></div></div><div class="side"><div class="kick">Ереже</div><h2>Бункерге кім кіреді?</h2><ol class="rules">${RULES.map(r=>`<li>${r}</li>`).join('')}</ol>
-    <p class="mut" style="font-size:15px">Бункерде <b style="color:var(--ink)">${S.seats}</b> орын, үміткер — <b style="color:var(--ink)">${alive().length}</b>. Әркім өз телефонынан командасын (басып тұрып) және карточкасын көреді.</p></div>`,'sc',
+   frame(`<div><div class="stagebox" id="stage"></div></div><div class="side"><div class="kick">Ереже</div><h2>Орталықта кім қалады?</h2><ol class="rules">${RULES.map(r=>`<li>${r}</li>`).join('')}</ol>
+    <div class="fnbox">${Object.values(FN).map(f=>`<div><b style="color:${f.c}">${f.n}</b> — ${f.d}</div>`).join('')}</div><p class="mut" style="font-size:15px">Штатта <b style="color:var(--ink)">${S.seats}</b> орын, үміткер — <b style="color:var(--ink)">${alive().length}</b>. Әркім өз телефонынан кафедрасын (басып тұрып) және карточкасын көреді.</p></div>`,'sc',
     `<button class="ghost btn" id="rep">Қайталау</button><span class="sp"></span>${mainBtn()}`);
    stage=new Stage($('#stage'),bunkerScene(STORY.map(t=>['cap',t]),[]),null);stage.play(0);$('#rep').onclick=()=>stage&&stage.play(0);
   }else if(['talk','vote','count','out'].includes(ph)){
    let side='';
-   if(ph==='talk')side=`<div class="banner">${S.round}-раунд: ашылды — <b>${LAYERS.slice(0,LCOUNT(S.round)).slice(S.round===3?2:S.round-1).map(x=>x[1]).join(' + ')}</b>. Әркім 20–30 секундта бункерге неге керек екенін дәлелдейді.</div>`;
-   if(ph==='vote')side=`<div class="banner">Жасырын дауыс: телефоннан бункерге <b>кірмеуі керек</b> бір адамды таңдаңыз. Дауыс берді: <b id="vc">0</b> / ${alive().length}</div>`;
+   if(ph==='talk')side=S.round===1?`<div class="banner">1-раунд · <b>Танысу</b>: тек <b>Лауазым</b> ашылды. Әркім 20 секундта: «Мен кіммін және орталықта қандай функцияны атқарамын?» Бұл раундта <b>дауыс берілмейді</b>.</div>`:`<div class="banner">${S.round}-раунд: жаңа қабат — <b>${LAYERS[S.round-1][1]}</b>. Әркім 20–30 секундта орталыққа неге керек екенін дәлелдейді, сосын — жасырын дауыс.</div>`;
+   if(ph==='vote')side=`<div class="banner">Жасырын дауыс: телефоннан штатқа <b>алынбауы керек</b> бір адамды таңдаңыз. Дауыс берді: <b id="vc">0</b> / ${alive().length}</div>`;
    if(ph==='count')side=`<div class="banner">Дауыстар саналды. Хранитель шешімін күтуде…</div>`;
-   if(ph==='out')side=`<div class="banner out">${(S.outNow||[]).length?`Бункерге кірмейді: <b>${(S.outNow||[]).map(id=>esc(S.players[id].name)).join(', ')}</b>`:'Бұл раундта ешкім шықпады.'}</div>`;
+   if(ph==='out')side=`<div class="banner out">${(S.outNow||[]).length?`Штатқа алынбады: <b>${(S.outNow||[]).map(id=>esc(S.players[id].name)).join(', ')}</b>`:'Бұл раундта ешкім шықпады.'}</div>`;
    frame(`${statBar()}${side}${grid()}`,'game',`<span class="mut" id="lg"></span><span class="sp"></span>${mainBtn()}`);
   }else if(ph==='test'){
    const occ=S.occ;
-   frame(`<div><div class="stagebox" id="stage"></div><div id="stamp"></div></div><div class="side"><div class="kick">Бункер жабылды · ішінде ${occ.length} адам</div><h2>Бункер аман қала ма?</h2>
-    <div class="evs">${S.events.map((ev,i)=>{const r=S.evRes[i];return `<div class="ev ${r?(r.ok?'ok':'bad'):''} ${i===S.evi?'cur':''}"><b>${i+1}. ${i<=S.evi?esc(ev.name):'???'}</b>${i<=S.evi?`<p>${esc(ev.d)}</p><small>Керек: ${esc(ev.need)}</small>${r?`<div class="res">${r.ok?'ӨТТІ':'ӨТПЕДІ'}${r.savers.length?' · '+r.savers.map(id=>esc(S.players[id].name)).join(', '):''}</div>`:''}`:''}</div>`;}).join('')}</div>
-    <p class="mut" style="font-size:14px">Бункер 3 сынақтың кемінде екеуінен өтуі керек.</p></div>`,'sc',
+   frame(`<div><div class="stagebox" id="stage"></div><div id="stamp"></div></div><div class="side"><div class="kick">Семестр басталды · штатта ${occ.length} адам</div><h2>Орталық семестрге шыдай ма?</h2>
+    <div class="evs">${S.events.map((ev,i)=>{const r=S.evRes[i];return `<div class="ev ${r?(r.ok?'ok':'bad'):''} ${i===S.evi?'cur':''}"><b>${i+1}. ${i<=S.evi?esc(ev.name):'???'}</b>${i<=S.evi?`<p>${esc(ev.d)}</p><small>Керек: ${esc(ev.need)}</small>${r?`<div class="res">${r.ok?'ӨТТІ':'ӨТПЕДІ'}${r.ok&&r.savers.length?' · '+r.savers.map(id=>esc(S.players[id].name)).join(', '):''}</div>`:''}`:''}</div>`;}).join('')}</div>
+    <p class="mut" style="font-size:14px">Орталық 4 сынақтың кемінде үшеуінен өтуі керек.</p></div>`,'sc',
     `<button class="ghost btn" id="rep">Қайталау</button><span class="sp"></span>${mainBtn()}`);
    const steps=[];
-   if(S.evi<0)steps.push(['cap','Люк жабылды. Ішінде — '+occ.length+' адам. Алда — бес жыл…']);
+   if(S.evi<0)steps.push(['cap','Орталық есігін ашты. Штатта — '+occ.length+' адам. Алда — бір семестр…']);
    else{const ev=S.events[S.evi],r=S.evRes[S.evi];steps.push(['cap',ev.name+': '+ev.d]);
     if(r.ok){const sv=r.savers[0]||occ[0];steps.push(['emo',sv,'!',500],['say',sv,ev.ok]);occ.filter(x=>x!==sv).slice(0,3).forEach(x=>steps.push(['emo',x,'♥',250]));}
-    else if(occ.length){const a=occ[0];steps.push(['emo',a,'?',500],['say',a,'Бізде мұны білетін ешкім жоқ…']);occ.slice(1,4).forEach(x=>steps.push(['emo',x,'…',250]));}}
+    else if(occ.length){const a=occ[0];steps.push(['emo',a,'?',500],['say',a,'Бұл кімнің функциясы? Бізде ондай маман жоқ…']);occ.slice(1,4).forEach(x=>steps.push(['emo',x,'…',250]));}}
    const sc=bunkerScene(steps,occ);
    const stamp=()=>{const st=$('#stamp');if(st&&S.evi>=0)st.innerHTML=`<div class="stampx ${S.evRes[S.evi].ok?'ok':'bad'}">${S.evRes[S.evi].ok?'ӨТТІ':'ӨТПЕДІ'}</div>`;};
    stage=new Stage($('#stage'),sc,null);stage.play(0,stamp);$('#rep').onclick=()=>{$('#stamp').innerHTML='';stage&&stage.play(0,stamp);};
   }else if(ph==='final'){
    const R=S.result;const ps=P().filter(p=>p.card);
-   const head=R.surv?(R.win===-1?'Бункер аман! Командалар — тең':`Бункер аман! Жеңген — <span style="color:${TEAMS2[R.win].c}">${TEAMS2[R.win].name}</span>`):'Бункер аман қалмады — бәрі ұтылды';
-   frame(`<div><div class="kick">${R.fails} сынақ өтпеді · ішінде Күн: ${R.cnt[0]}, Ай: ${R.cnt[1]}</div><h1 class="fin">${head}</h1>
-    <div class="teamsrev">${[0,1].map(t=>`<div class="trc" style="--tc:${TEAMS2[t].c}"><h3>${TEAMS2[t].name} командасы</h3>${ps.filter(p=>p.team===t).map(p=>`<div class="mem ${S.occ.includes(p.pid)?'in':'outm'}"><i></i><b>${esc(p.name)}</b><span class="mut">${esc(PROF[p.card.h][0])}</span>${p.contact?`<span class="ct">білді → ${esc(S.players[p.contact].name)}</span>`:''}${p.out&&p.out.why==='kick'?'<span class="ct" style="color:var(--C)">ереже</span>':''}</div>`).join('')}</div>`).join('')}</div></div>
+   const head=R.surv?(R.win===-1?'Орталық семестрге шыдады! Кафедралар — тең':`Орталық шыдады! Жеңген — <span style="color:${TEAMS2[R.win].c}">${TEAMS2[R.win].name}</span> кафедрасы`):'Орталық құлады — бәрі ұтылды';
+   frame(`<div><div class="kick">${R.fails} сынақ өтпеді · штатта Күн: ${R.cnt[0]}, Ай: ${R.cnt[1]}</div><h1 class="fin">${head}</h1>
+    <div class="teamsrev">${[0,1].map(t=>`<div class="trc" style="--tc:${TEAMS2[t].c}"><h3>${TEAMS2[t].name} кафедрасы</h3>${ps.filter(p=>p.team===t).map(p=>`<div class="mem ${S.occ.includes(p.pid)?'in':'outm'}"><i></i><b>${esc(p.name)}</b><span class="mut">${esc(PROF[p.card.h][0])}</span>${p.contact?`<span class="ct">білді → ${esc(S.players[p.contact].name)}</span>`:''}${p.out&&p.out.why==='kick'?'<span class="ct" style="color:var(--C)">ереже</span>':''}</div>`).join('')}</div>`).join('')}</div></div>
     <div class="side"><div class="kick">Сандар</div>
-     <div class="bigstat"><b>${R.own}</b><span>рет адамдар <u>өз командасының</u> мүшесіне қарсы дауыс берді (барлығы ${R.tot} дауыс)</span></div>
-     <div class="bigstat"><b>${R.useful}/${R.voted}</b><span>дауыспен шығарылғандардың пайдалы мамандығы болды (дәрігер, агроном, инженер, мұғалім…)</span></div>
+     <div class="bigstat"><b>${R.fns.adv}·${R.fns.tut}·${R.fns.cur}</b><span>штатта қалды: эдвайзер · тьютор · куратор</span></div>
+     <div class="bigstat"><b>${R.own}</b><span>рет адамдар <u>өз кафедрасының</u> мүшесіне қарсы дауыс берді (барлығы ${R.tot} дауыс)</span></div>
+     <div class="bigstat"><b>${R.useful}/${R.voted}</b><span>дауыспен шығарылғандардың ішінде эдвайзер, тьютор не куратор болды</span></div>
      <div class="kick" style="margin-top:10px">Талқылау</div>
-     <ol class="rules"><li><b>23-тақырып:</b> жасырын командаға тиесілі болу дауысыңызға әсер етті ме? «Біздікілерді» қорғау мен бүкіл бункердің пайдасы қайшы келген сәт болды ма?</li>
-     <li><b>24-тақырып:</b> бункерді не құтқарды (не құлатты) — мамандық (hard skills), мінез (soft skills) әлде үйренуге дайындық па?</li>
-     <li>Шынайы өмірде сіздің «карточкаңыздағы» қай қабатты бүгіннен бастап дамытуға болады?</li></ol></div>`,'sc',
+     <ol class="rules"><li><b>Функциялар:</b> қай сынақта эдвайзер, қайсысында тьютор, қайсысында куратор керек болды? Олардың жұмысы қай жерде қиылысады?</li>
+     <li><b>Оқу-тәрбие ортасы:</b> үшеуінің біреуі жоқ болса, студент нені жоғалтады? Орталықты не құтқарды (не құлатты) — лауазым, мінез әлде үйренуге дайындық па?</li>
+     <li><b>Өз тәжірибеңіз:</b> сізге университетте қайсысы көбірек көмектесті, қайсысы жетіспеді? Жақсы куратордың/тьютордың қандай қасиеті бар?</li>
+     <li>Жасырын «кафедраға» тиесілі болу дауысыңызға әсер етті ме?</li></ol></div>`,'sc',
     `<span class="sp"></span><button class="ghost btn" id="again">Жаңа ойын</button>`);
    $('#again').onclick=()=>location.reload();
   }
@@ -869,12 +881,12 @@ function host(){
   const ps=P();
   const pl=$('#pl');if(pl)pl.innerHTML=ps.map(p=>`<span class="chip ${p.on||p.bot?'':'off'}"><i></i>${esc(p.name)}</span>`).join('');
   const pc=$('#pc');if(pc)pc.textContent=ps.length;
-  const es=$('#est');if(es){const n=ps.length;es.textContent=(n>=11?'11+ ойыншы: әркім өз командасынан бір адамды біледі':'10-ға дейін ойыншы: ешкім ешкімді білмейді — таза дедукция')+(n?' · бункерде '+Math.ceil(n/2)+' орын':'');}
+  const es=$('#est');if(es){const n=ps.length;es.textContent=(n>=11?'11+ ойыншы: әркім өз кафедрасынан бір адамды біледі':'10-ға дейін ойыншы: ешкім ешкімді білмейді — таза дедукция')+(n?' · штатта '+Math.ceil(n/2)+' орын':'');}
   if(S.phase==='lobby'){const g=$('#go');const n=ps.length;if(!g&&n>=2)render();}
   const vc=$('#vc');if(vc)vc.textContent=alive().filter(p=>p.votes[S.round]).length;
   const lg=$('#lg');if(lg)lg.textContent=S.log[0]||'';
  }
- function toastTick(){const el=$('#toast');if(!el)return;if(S.toast&&Date.now()-S.toast.t<6000){if(!el.innerHTML)el.innerHTML=`<div class="toastx">Ереже бұзылды: <b>${esc(S.toast.name)}</b> бункерден шығарылды</div>`;}else el.innerHTML='';}
+ function toastTick(){const el=$('#toast');if(!el)return;if(S.toast&&Date.now()-S.toast.t<6000){if(!el.innerHTML)el.innerHTML=`<div class="toastx">Ереже бұзылды: <b>${esc(S.toast.name)}</b> орталықтан шығарылды</div>`;}else el.innerHTML='';}
  setInterval(()=>{
   const c=$('#clock');
   if(c){if(S.phase==='talk'){const r=S.talkEnd-Date.now();c.textContent=r>0?'Сөз: '+timeFmt(r):'Уақыт бітті';c.classList.toggle('late',r<=0);if(r<=0){const g=$('#go');if(g)g.classList.add('pulse');}}
@@ -903,7 +915,7 @@ function admin(code,pin,b0){
   const sorted=[...A.players].sort((a,b)=>(b.alive-a.alive)||((a.team??0)-(b.team??0)));
   app.innerHTML=`<div class="who"><svg width="30" height="15" class="orn"><use href="#orn"/></svg>Хранитель · бөлме ${esc(A.code)} · ${A.round?A.round+'-раунд':''}</div>
    <div class="pcard admtop"><div><span class="mut">Қазір:</span> <b>${esc(PHN2[A.phase]||A.phase)}</b>${A.phase==='vote'?` · дауыс берді: ${A.voted}`:''}</div>
-   <div class="mut" style="font-size:14px">Бункерде орын: ${A.seats||'—'} · Вето қалды: <b style="color:var(--ink)">${A.veto}</b></div>
+   <div class="mut" style="font-size:14px">Штатта орын: ${A.seats||'—'} · Вето қалды: <b style="color:var(--ink)">${A.veto}</b></div>
    ${A.next?`<button class="btn" id="nx" style="width:100%;margin-top:10px">${esc(A.next)}</button>`:''}
    ${A.phase==='lobby'||A.phase==='setup'?'<button class="ghost btn" id="bb" style="width:100%;margin-top:8px">+5 сынақ боты</button>':''}</div>
    ${A.phase==='count'?`<div class="pcard"><h2 style="font-size:19px">Шығатындар (әзірге жарияланбады)</h2>${A.lot?'<p class="mut" style="font-size:13px">Шекарада тең дауыс болды — жеребемен таңдалды.</p>':''}
@@ -948,7 +960,8 @@ function player(code0,b0){
  function askJoin(n){send({t:'join',name});clearTimeout(joinT);
   joinT=setTimeout(()=>{if(n>=3&&!V){app.innerHTML=`<div class="pcard" style="margin-top:10vh"><h2>Тақта жауап бермейді</h2><p class="mut">Бөлме коды <b style="color:var(--ink)">${esc(code)}</b> дұрыс па? Оқытушының экранында ойын ашық тұр ма?</p><button class="btn" id="again" style="width:100%">Қайта көру</button><button class="ghost btn" id="chg" style="width:100%;margin-top:10px">Кодты өзгерту</button></div>`;
    $('#again').onclick=()=>{wait('Тақтаны іздеп жатырмын…');askJoin(0);};$('#chg').onclick=()=>{code='';form();};return;}askJoin(n+1);},4000);}
- const secret=()=>`<button class="secret" id="sec"><span class="sl">Құпия: басып тұрыңыз</span><span class="sv"><b style="color:${TEAMS2[V.team].c}">${TEAMS2[V.team].name}</b> командасындасың.<br>${V.contact?`Сенің білетінің: <b>${esc(V.contact)}</b> — сенің командаңда. Ол сені білмеуі мүмкін.`:'Сен командаластарыңның ешқайсысын білмейсің.'}</span></button>`;
+ const secret=()=>`<button class="secret" id="sec"><span class="sl">Құпия: басып тұрыңыз</span><span class="sv"><b style="color:${TEAMS2[V.team].c}">${TEAMS2[V.team].name}</b> кафедрасындасың.<br>${V.contact?`Сенің білетінің: <b>${esc(V.contact)}</b> — сенің кафедраңда. Ол сені білмеуі мүмкін.`:'Сен кафедралас әріптестеріңнің ешқайсысын білмейсің.'}</span></button>`;
+ const fnHint=()=>{const f=fnOf(V.card);return f?`<p class="mut" style="font-size:14px;margin:8px 0 0"><b style="color:${FN[f].c}">${FN[f].n}</b> — ${FN[f].d}</p>`:'';};
  const myCard=()=>{const n=LCOUNT(V.round);return `<div class="mycard"><div class="kick" style="margin:0 0 6px">Сенің карточкаң</div>${LAYERS.map(([k,l],i)=>`<div class="lr ${i<n?'pubr':''}"><span>${l} · ${i<n?'ашық':'әзірге құпия'}</span>${esc(cardText(V.card,k))}</div>`).join('')}</div>`;};
  function bindSecret(){const s=$('#sec');if(!s)return;const on=e=>{e.preventDefault();s.classList.add('show');},off=()=>s.classList.remove('show');
   s.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(ev=>s.addEventListener(ev,off));s.addEventListener('contextmenu',e=>e.preventDefault());}
@@ -959,20 +972,20 @@ function player(code0,b0){
    if(v.late)return wait('Ойын басталып кеткен','Келесі ойынға қосыласыз. Әзірге тақтаны бақылаңыз.');
    return wait('Сіз ойындасыз!','Оқытушы бастағанша күте тұрыңыз.');}
   if(v.phase==='final'){const R=v.result;
-   app.innerHTML=`${stat}<div class="pcard" style="text-align:center"><h1 style="font-size:26px">${R.surv?'Бункер аман қалды!':'Бункер аман қалмады'}</h1>
-    <p style="font-size:18px">${R.surv?(R.win===-1?'Командалар тең түсті.':(R.win===v.team?'Сенің командаң <b>жеңді</b>!':'Сенің командаң жеңілді.')):'Барлығы ұтылды — бункерге пайда керек еді.'}</p>
-    <p class="mut">Сен — <b style="color:${TEAMS2[v.team].c}">${TEAMS2[v.team].name}</b> командасы · ${v.inside?'бункер ішінде':'бункерден тыс'}</p></div>${myCard()}<p class="mut">Тақтаға қараңыз: командалар ашылды.</p>`;return;}
+   app.innerHTML=`${stat}<div class="pcard" style="text-align:center"><h1 style="font-size:26px">${R.surv?'Орталық семестрге шыдады!':'Орталық құлады'}</h1>
+    <p style="font-size:18px">${R.surv?(R.win===-1?'Кафедралар тең түсті.':(R.win===v.team?'Сенің кафедраң <b>жеңді</b>!':'Сенің кафедраң жеңілді.')):'Барлығы ұтылды — студенттерге эдвайзер, тьютор, куратор керек еді.'}</p>
+    <p class="mut">Сен — <b style="color:${TEAMS2[v.team].c}">${TEAMS2[v.team].name}</b> кафедрасы · ${v.inside?'штатта':'штаттан тыс'}</p></div>${myCard()}<p class="mut">Тақтаға қараңыз: кафедралар ашылды.</p>`;return;}
   let panel='';
-  if(!v.me.alive)panel=`<div class="pcard outcard"><h2>${v.me.out&&v.me.out.why==='kick'?'Сен ережені бұздың':'Сен бункерден тыс қалдың'}</h2><p class="mut">Бірақ ойын бітпеді: сенің командаң әлі бункерде. Үнсіз бақыла — команда туралы ештеңе айтпа.</p></div>`;
-  else if(v.phase==='intro')panel=`<div class="pcard"><h2>Ережені тақтадан оқыңыз</h2><p class="mut">Төмендегі құпия батырманы басып тұрып, командаңды көр. Ешкімге көрсетпе!</p></div>`;
-  else if(v.phase==='talk')panel=`<div class="pcard"><h2>Сөз кезеңі</h2><p>Карточкаңның ашық қабаттарын пайдаланып, бункерге <b>неге керек</b> екеніңді 20–30 секундта дәлелде. Құпия қабаттарды өзің айтып қоюға да болады — бірақ ойлан.</p></div>`;
+  if(!v.me.alive)panel=`<div class="pcard outcard"><h2>${v.me.out&&v.me.out.why==='kick'?'Сен ережені бұздың':'Сен штатқа алынбадың'}</h2><p class="mut">Бірақ ойын бітпеді: кафедраңның адамдары әлі үміткер. Үнсіз бақыла — кафедра туралы ештеңе айтпа.</p></div>`;
+  else if(v.phase==='intro')panel=`<div class="pcard"><h2>Ережені тақтадан оқыңыз</h2><p class="mut">Төмендегі құпия батырманы басып тұрып, кафедраңды көр. Ешкімге көрсетпе!</p>${fnHint()}</div>`;
+  else if(v.phase==='talk')panel=v.round===1?`<div class="pcard"><h2>Танысу раунды</h2><p>Тек лауазымың ашық. Өзіңді таныстыр: орталықта <b>қандай функцияны</b> атқарасың, студентке қалай көмектесесің? Бұл раундта <b>дауыс жоқ</b>.</p>${fnHint()}</div>`:`<div class="pcard"><h2>Сөз кезеңі</h2><p>Карточкаңның ашық қабаттарын пайдаланып, орталыққа <b>неге керек</b> екеніңді 20–30 секундта дәлелде. Құпия қабаттарды өзің айтып қоюға да болады — бірақ ойлан.</p>${fnHint()}</div>`;
   else if(v.phase==='vote'){
-   panel=`<div class="qcard"><span class="ql">Жасырын дауыс · <span id="vt"></span></span><h2>Кім бункерге кірмеуі керек?</h2></div><div class="olab">Бір адамды таңдаңыз (өзгертуге болады):</div>
+   panel=`<div class="qcard"><span class="ql">Жасырын дауыс · <span id="vt"></span></span><h2>Кім штатқа алынбауы керек?</h2></div><div class="olab">Бір адамды таңдаңыз (өзгертуге болады):</div>
     <div class="opts">${v.cands.map(c=>`<button class="opt ${v.my===c.pid?'sel':''}" data-p="${c.pid}"><span class="L">${esc(c.name[0])}</span><span><b>${esc(c.name)}</b><br><small class="mut">${c.pub.map(esc).join(' · ')}</small></span></button>`).join('')}</div>`;
   }
   else if(v.phase==='count')panel=`<div class="pcard"><h2>Дауыстар саналуда…</h2><p class="mut">Хранитель шешімін күтіңіз.</p></div>`;
-  else if(v.phase==='out')panel=`<div class="pcard"><h2>${v.outNow.length?'Бункерге кірмейді:':'Ешкім шықпады'}</h2><p style="font-size:18px">${v.outNow.map(esc).join(', ')}</p></div>`;
-  else if(v.phase==='test')panel=v.ev?`<div class="pcard ${v.ev.ok?'okc':'badc'}"><span class="mut">${v.ev.i+1}-сынақ</span><h2>${esc(v.ev.name)}: ${v.ev.ok?'ӨТТІ':'ӨТПЕДІ'}</h2><p>${esc(v.ev.d)}</p></div>`:`<div class="pcard"><h2>Бункер жабылды</h2><p class="mut">Сен ${v.inside?'ішіндесің':'сыртта қалдың'}. Тақтаға қараңыз — сынақтар басталады.</p></div>`;
+  else if(v.phase==='out')panel=`<div class="pcard"><h2>${v.outNow.length?'Штатқа алынбады:':'Ешкім шықпады'}</h2><p style="font-size:18px">${v.outNow.map(esc).join(', ')}</p></div>`;
+  else if(v.phase==='test')panel=v.ev?`<div class="pcard ${v.ev.ok?'okc':'badc'}"><span class="mut">${v.ev.i+1}-сынақ</span><h2>${esc(v.ev.name)}: ${v.ev.ok?'ӨТТІ':'ӨТПЕДІ'}</h2><p>${esc(v.ev.d)}</p></div>`:`<div class="pcard"><h2>Семестр басталды</h2><p class="mut">Сен ${v.inside?'штаттасың':'штаттан тыс қалдың'}. Тақтаға қараңыз — сынақтар басталады.</p></div>`;
   app.innerHTML=`${stat}${panel}${secret()}${myCard()}`;
   bindSecret();
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>send({t:'vote',r:v.round,target:b.dataset.p}));
