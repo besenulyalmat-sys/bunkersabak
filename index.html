@@ -318,6 +318,7 @@ button{border-radius:6px}
 /* оң жақ панель, ережелер, сынақтар */
 .side h2{font-size:clamp(26px,2.2vw,38px)}
 .rules{font-family:"PT Sans",sans-serif}.rules b{color:var(--hz)}
+.storylist{display:grid;gap:8px;margin:12px 0}.storylist p{margin:0;padding:10px 12px;background:rgba(255,255,255,.045);border-left:3px solid var(--hz);border-radius:6px;line-height:1.45}
 .ev{border-radius:4px;background:#0d1012;border-left:8px solid var(--line);font-family:var(--mono)}
 .ev b{font-family:var(--disp);font-size:20px}.ev .res{font-family:var(--mono)}
 .ev.cur{outline:2px solid var(--hz)}
@@ -780,7 +781,7 @@ function host(){
  const nextLabel=()=>({setup:'Ойыншыларға ашу',lobby:'Ойынды бастау',intro:'1-раунд',talk:S.round===1?'2-раунд (1-раундта дауыс жоқ)':alive().length<=S.seats?'Раундты аяқтау':'Дауыс беруді бастау',vote:'Дауысты жабу',count:'Нәтижені жариялау',
   out:S.round<4?(S.round+1)+'-раунд':'Семестрді бастау',test:S.evi<0?'Бірінші сынақ':S.evi<S.events.length-1?'Келесі сынақ':'Қорытынды'})[S.phase]||'';
  function view(p){
-  const v={phase:S.phase,name:p.name,round:S.round,seats:S.seats,alive:alive().length,late:!!p.late,rules:RULES};
+  const v={phase:S.phase,name:p.name,round:S.round,seats:S.seats,alive:alive().length,late:!!p.late,rules:RULES,story:S.phase==='intro'?STORY:[]};
   if(p.card){v.card=p.card;v.team=p.team;v.contact=p.contact?S.players[p.contact].name:null;v.solo=!p.contact;v.me={alive:p.alive,out:p.out};}
   if(S.phase==='vote'){v.voteEnd=S.voteEnd-Date.now();v.my=p.votes[S.round]||null;v.cands=alive().filter(x=>x.pid!==p.pid).map(x=>({pid:x.pid,name:x.name,pub:LAYERS.slice(0,LCOUNT(S.round)).map(([k])=>cardText(x.card,k))}));}
   if(S.phase==='out')v.outNow=(S.outNow||[]).map(id=>S.players[id].name);
@@ -993,7 +994,7 @@ function player(code0,b0){
     <p class="mut">Сен — <b style="color:${TEAMS2[v.team].c}">${TEAMS2[v.team].name}</b> кафедрасы · ${v.inside?'штатта':'штаттан тыс'}</p></div>${myCard()}<p class="mut">Тақтаға қараңыз: кафедралар ашылды.</p>${rulesBlock}`;return;}
   let panel='';
   if(!v.me.alive)panel=`<div class="pcard outcard"><h2>${v.me.out&&v.me.out.why==='kick'?'Сен ережені бұздың':'Сен штатқа алынбадың'}</h2><p class="mut">Бірақ ойын бітпеді: кафедраңның адамдары әлі үміткер. Үнсіз бақыла — кафедра туралы ештеңе айтпа.</p></div>`;
-  else if(v.phase==='intro')panel=`<div class="pcard"><h2>Ойын ережелері</h2><p class="mut">Төмендегі «Ойын ережелері» бөлімін ашып, шарттармен танысыңыз. Ереже ойын бойы қолжетімді болады. Құпия батырманы басып тұрып, кафедраңды көр — ешкімге көрсетпе!</p><h2 style="margin-top:14px">Сенің міндетің</h2>${fnHint()}</div>`;
+  else if(v.phase==='intro')panel=`<div class="pcard"><div class="kick">Кіріспе · Бункер B-12</div><h2>Орталықта кім қалады?</h2><div class="storylist">${(v.story||[]).map((t,i)=>`<p><b>${i+1}.</b> ${esc(t)}</p>`).join('')}</div><h2 style="margin-top:16px">Ойын ережелері</h2><ol class="rules">${(v.rules||[]).map(r=>`<li>${r}</li>`).join('')}</ol><p class="mut" style="margin-top:12px">Алдымен оқиғаны және ережелерді оқып шығыңыз. Оқытушы «Келесі» батырмасын басқаннан кейін ғана жеке карточкаңыз бен құпия кафедраңыз ашылады.</p></div>`;
   else if(v.phase==='talk')panel=v.round===1?`<div class="pcard"><h2>Танысу раунды</h2><p>Тек лауазымың ашық. Өзіңді таныстыр: орталықта <b>қандай функцияны</b> атқарасың, студентке қалай көмектесесің? Бұл раундта <b>дауыс жоқ</b>.</p>${fnHint()}</div>`:`<div class="pcard"><h2>Сөз кезеңі</h2><p>Карточкаңның ашық қабаттарын пайдаланып, орталыққа <b>неге керек</b> екеніңді 20–30 секундта дәлелде. Құпия қабаттарды өзің айтып қоюға да болады — бірақ ойлан.</p>${fnHint()}</div>`;
   else if(v.phase==='vote'){
    panel=`<div class="qcard"><span class="ql">Жасырын дауыс · <span id="vt"></span></span><h2>Кім штатқа алынбауы керек?</h2></div><div class="olab">Бір адамды таңдаңыз (өзгертуге болады):</div>
@@ -1002,7 +1003,8 @@ function player(code0,b0){
   else if(v.phase==='count')panel=`<div class="pcard"><h2>Дауыстар саналуда…</h2><p class="mut">Хранитель шешімін күтіңіз.</p></div>`;
   else if(v.phase==='out')panel=`<div class="pcard"><h2>${v.outNow.length?'Штатқа алынбады:':'Ешкім шықпады'}</h2><p style="font-size:18px">${v.outNow.map(esc).join(', ')}</p></div>`;
   else if(v.phase==='test')panel=`<div class="pcard"><h2>Семестрлік сынақтар · 7 оқиға</h2><p class="mut">Орталық кемінде 5 сынақтан өтуі керек. Әр оқиғаның шарты мен нәтижесі төменде көрсетіледі.</p>${v.ev?`<div class="banner ${v.ev.ok?'':'out'}"><b>${v.ev.i+1}. ${esc(v.ev.name)} · ${v.ev.ok?'ӨТТІ':'ӨТПЕДІ'}</b><p>${esc(v.ev.d)}</p><small>Қажет: ${esc(v.ev.need)}</small></div>`:`<p class="mut">Семестр басталды. Сен ${v.inside?'штаттасың':'штаттан тыс қалдың'}.</p>`}<div class="evs">${(v.events||[]).map(e=>`<div class="ev ${e.ok===true?'ok':e.ok===false?'bad':''}"><b>${e.index+1}. ${esc(e.name)}</b><p>${esc(e.d)}</p><small>Қажет: ${esc(e.need)}</small><div class="res">${e.ok===null?'КҮТІЛУДЕ':e.ok?'ӨТТІ':'ӨТПЕДІ'}</div></div>`).join('')}</div></div>`;
-  app.innerHTML=`${stat}${panel}${secret()}${myCard()}${rulesBlock}`;
+  const personal=v.phase==='intro'?'':`${secret()}${myCard()}`;
+  app.innerHTML=`${stat}${panel}${personal}${rulesBlock}`;
   bindSecret();
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>send({t:'vote',r:v.round,target:b.dataset.p}));
   if(v.phase==='vote'){const end=Date.now()+v.voteEnd;tick=setInterval(()=>{const e=$('#vt');if(e)e.textContent=timeFmt(end-Date.now());},300);}
