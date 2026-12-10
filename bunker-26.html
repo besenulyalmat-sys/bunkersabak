@@ -695,7 +695,7 @@ function host(){
    if(d.cmd==='kick')kick(d.target);
    else if(d.cmd==='veto')veto(d.target);
    else if(d.cmd==='next')advance();
-   else if(d.cmd==='bots')addBots(5);
+   else if(d.cmd==='bots')addBots(10);
    if(firstAdm&&S.phase==='setup')render();
    syncAdmin();return;
   }
@@ -843,10 +843,10 @@ function host(){
     <div class="est" id="est"></div></div>
     <div class="count">Қатысушылар: <b id="pc">0</b></div><div class="cloud" id="pl"></div></div>
     <div class="qrcard">${ready?`<div id="qr"></div><div class="big">${code}</div><small>${esc(joinUrl())}</small>`:''}</div>`,'lobby',
-    `<button class="ghost btn" id="bb">+5 сынақ боты</button><span class="sp"></span><span class="mut">QR-кодты сканерлеңіз</span>${n>=2?mainBtn():''}`);
+    `<button class="ghost btn" id="bb">+10 сынақ боты</button><span class="sp"></span><span class="mut">QR-кодты сканерлеңіз</span>${n>=2?mainBtn():''}`);
    if(ready&&typeof QRCode!=='undefined')new QRCode($('#qr'),{text:joinUrl(),width:340,height:340,colorDark:'#1d3a30',colorLight:'#f6f2ea',correctLevel:QRCode.CorrectLevel.M});
    app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.cfg[b.dataset.k]=+b.dataset.v;render();});
-   $('#bb').onclick=()=>addBots(5);
+   $('#bb').onclick=()=>addBots(10);
   }else if(ph==='intro'){
    frame(`<div><div class="stagebox" id="stage"></div></div><div class="side"><div class="kick">Ереже</div><h2>Орталықта кім қалады?</h2><ol class="rules">${RULES.map(r=>`<li>${r}</li>`).join('')}</ol>
     <div class="fnbox">${Object.values(FN).map(f=>`<div><b style="color:${f.c}">${f.n}</b> — ${f.d}</div>`).join('')}</div><p class="mut" style="font-size:15px">Штатта <b style="color:var(--ink)">${S.seats}</b> орын, үміткер — <b style="color:var(--ink)">${alive().length}</b>. Әркім өз телефонынан кафедрасын (басып тұрып) және карточкасын көреді.</p></div>`,'sc',
@@ -932,7 +932,7 @@ function admin(code,pin,b0){
    <div class="pcard admtop"><div><span class="mut">Қазір:</span> <b>${esc(PHN2[A.phase]||A.phase)}</b>${A.phase==='vote'?` · дауыс берді: ${A.voted}`:''}</div>
    <div class="mut" style="font-size:14px">Штатта орын: ${A.seats||'—'} · Вето қалды: <b style="color:var(--ink)">${A.veto}</b></div>
    ${A.next?`<button class="btn" id="nx" style="width:100%;margin-top:10px">${esc(A.next)}</button>`:''}
-   ${A.phase==='lobby'||A.phase==='setup'?'<button class="ghost btn" id="bb" style="width:100%;margin-top:8px">+5 сынақ боты</button>':''}</div>
+   ${A.phase==='lobby'||A.phase==='setup'?'<button class="ghost btn" id="bb" style="width:100%;margin-top:8px">+10 сынақ боты</button>':''}</div>
    ${A.phase==='count'?`<div class="pcard"><h2 style="font-size:19px">Шығатындар (әзірге жарияланбады)</h2>${A.lot?'<p class="mut" style="font-size:13px">Шекарада тең дауыс болды — жеребемен таңдалды.</p>':''}
     ${A.pending.length?A.pending.map(x=>`<div class="arow"><b>${esc(x.name)}</b><span class="mut">${x.votes} дауыс</span>${A.veto>0?`<button class="ghost btn sm" data-veto="${x.pid}">Вето — қалдыру</button>`:''}</div>`).join(''):'<p class="mut">Ешкім шықпайды.</p>'}</div>`:''}
    <div class="pcard"><h2 style="font-size:19px">Ойыншылар</h2><p class="mut" style="font-size:13px">«Шығару» — ереже бұзғаны үшін (екі рет басыңыз).</p>
