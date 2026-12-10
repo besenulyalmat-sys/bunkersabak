@@ -318,7 +318,7 @@ button{border-radius:6px}
 /* оң жақ панель, ережелер, сынақтар */
 .side h2{font-size:clamp(26px,2.2vw,38px)}
 .rules{font-family:"PT Sans",sans-serif}.rules b{color:var(--hz)}
-.storylist{display:grid;gap:8px;margin:12px 0}.storylist p{margin:0;padding:10px 12px;background:rgba(255,255,255,.045);border-left:3px solid var(--hz);border-radius:6px;line-height:1.45}
+.player-stage{width:100%;min-height:220px;margin:10px 0 16px;overflow:hidden}\n.player-event-stage{width:100%;min-height:210px;margin:12px 0 8px;overflow:hidden}.player-event-stage canvas{max-width:100%;height:auto}.player-stage canvas{max-width:100%;height:auto}.storylist{display:grid;gap:8px;margin:12px 0}.storylist p{margin:0;padding:10px 12px;background:rgba(255,255,255,.045);border-left:3px solid var(--hz);border-radius:6px;line-height:1.45}
 .ev{border-radius:4px;background:#0d1012;border-left:8px solid var(--line);font-family:var(--mono)}
 .ev b{font-family:var(--disp);font-size:20px}.ev .res{font-family:var(--mono)}
 .ev.cur{outline:2px solid var(--hz)}
@@ -785,7 +785,7 @@ function host(){
   if(p.card){v.card=p.card;v.team=p.team;v.contact=p.contact?S.players[p.contact].name:null;v.solo=!p.contact;v.me={alive:p.alive,out:p.out};}
   if(S.phase==='vote'){v.voteEnd=S.voteEnd-Date.now();v.my=p.votes[S.round]||null;v.cands=alive().filter(x=>x.pid!==p.pid).map(x=>({pid:x.pid,name:x.name,pub:LAYERS.slice(0,LCOUNT(S.round)).map(([k])=>cardText(x.card,k))}));}
   if(S.phase==='out')v.outNow=(S.outNow||[]).map(id=>S.players[id].name);
-  if(S.phase==='test'){v.events=S.events.map((ev,i)=>({name:ev.name,d:ev.d,need:ev.need,ok:S.evRes[i]?S.evRes[i].ok:null,index:i}));if(S.evi>=0){const ev=S.events[S.evi];v.ev={name:ev.name,d:ev.d,need:ev.need,ok:S.evRes[S.evi].ok,i:S.evi};}v.inside=S.occ.includes(p.pid);}
+  if(S.phase==='test'){v.events=S.events.map((ev,i)=>({name:ev.name,d:ev.d,need:ev.need,ok:S.evRes[i]?S.evRes[i].ok:null,index:i}));if(S.evi>=0){const ev=S.events[S.evi];v.ev={name:ev.name,d:ev.d,need:ev.need,ok:S.evRes[S.evi].ok,i:S.evi};v.savers=(S.evRes[S.evi].savers||[]).slice();}v.occ=(S.occ||[]).slice();v.inside=S.occ.includes(p.pid);}
   if(S.phase==='final'){v.result=S.result;v.inside=(S.occ||[]).includes(p.pid);}
   return v;
  }
@@ -953,7 +953,7 @@ const PHN2={setup:'Дайындық',lobby:'Күту залы',intro:'Кіріс
 function player(code0,b0){
  document.body.className='phone';setTh2('lobby');
  if(!document.querySelector('body>.band'))document.body.insertAdjacentHTML('afterbegin',band(24));
- let code=code0,cl=null,V=null,bi=b0||0,joinT=null,pingT=null,online=false,tick=null;
+ let code=code0,cl=null,V=null,bi=b0||0,joinT=null,pingT=null,online=false,tick=null,pStage=null;
  let pid=ls.get('tbk-pid');if(!pid){pid='p'+Math.random().toString(36).slice(2,10);ls.set('tbk-pid',pid);}
  let name=ls.get('tuj-name')||'';
  const send=d=>{if(cl&&online){try{cl.publish(NS+code+'/up',JSON.stringify({...d,pid}),{qos:1});}catch(e){}}};
@@ -993,8 +993,8 @@ function player(code0,b0){
     <p style="font-size:18px">${R.surv?(R.win===-1?'Кафедралар тең түсті.':(R.win===v.team?'Сенің кафедраң <b>жеңді</b>!':'Сенің кафедраң жеңілді.')):'Барлығы ұтылды — студенттерге эдвайзер, тьютор, куратор керек еді.'}</p>
     <p class="mut">Сен — <b style="color:${TEAMS2[v.team].c}">${TEAMS2[v.team].name}</b> кафедрасы · ${v.inside?'штатта':'штаттан тыс'}</p></div>${myCard()}<p class="mut">Тақтаға қараңыз: кафедралар ашылды.</p>${rulesBlock}`;return;}
   let panel='';
-  if(!v.me.alive)panel=`<div class="pcard outcard"><h2>${v.me.out&&v.me.out.why==='kick'?'Сен ережені бұздың':'Сен штатқа алынбадың'}</h2><p class="mut">Бірақ ойын бітпеді: кафедраңның адамдары әлі үміткер. Үнсіз бақыла — кафедра туралы ештеңе айтпа.</p></div>`;
-  else if(v.phase==='intro')panel=`<div class="pcard"><div class="kick">Кіріспе · Бункер B-12</div><h2>Орталықта кім қалады?</h2><div class="storylist">${(v.story||[]).map((t,i)=>`<p><b>${i+1}.</b> ${esc(t)}</p>`).join('')}</div><h2 style="margin-top:16px">Ойын ережелері</h2><ol class="rules">${(v.rules||[]).map(r=>`<li>${r}</li>`).join('')}</ol><p class="mut" style="margin-top:12px">Алдымен оқиғаны және ережелерді оқып шығыңыз. Оқытушы «Келесі» батырмасын басқаннан кейін ғана жеке карточкаңыз бен құпия кафедраңыз ашылады.</p></div>`;
+  if(!v.me.alive && v.phase!=='test')panel=`<div class="pcard outcard"><h2>${v.me.out&&v.me.out.why==='kick'?'Сен ережені бұздың':'Сен штатқа алынбадың'}</h2><p class="mut">Бірақ ойын бітпеді: кафедраңның адамдары әлі үміткер. Үнсіз бақыла — кафедра туралы ештеңе айтпа.</p></div>`;
+  else if(v.phase==='intro')panel=`<div class="pcard"><div class="kick">Кіріспе · Бункер B-12</div><div class="stagebox player-stage" id="player-stage"></div><h2>Орталықта кім қалады?</h2><div class="storylist">${(v.story||[]).map((t,i)=>`<p><b>${i+1}.</b> ${esc(t)}</p>`).join('')}</div><h2 style="margin-top:16px">Ойын ережелері</h2><ol class="rules">${(v.rules||[]).map(r=>`<li>${r}</li>`).join('')}</ol><p class="mut" style="margin-top:12px">Алдымен оқиғаны және ережелерді оқып шығыңыз. Оқытушы «Келесі» батырмасын басқаннан кейін ғана жеке карточкаңыз бен құпия кафедраңыз ашылады.</p></div>`;
   else if(v.phase==='talk')panel=v.round===1?`<div class="pcard"><h2>Танысу раунды</h2><p>Тек лауазымың ашық. Өзіңді таныстыр: орталықта <b>қандай функцияны</b> атқарасың, студентке қалай көмектесесің? Бұл раундта <b>дауыс жоқ</b>.</p>${fnHint()}</div>`:`<div class="pcard"><h2>Сөз кезеңі</h2><p>Карточкаңның ашық қабаттарын пайдаланып, орталыққа <b>неге керек</b> екеніңді 20–30 секундта дәлелде. Құпия қабаттарды өзің айтып қоюға да болады — бірақ ойлан.</p>${fnHint()}</div>`;
   else if(v.phase==='vote'){
    panel=`<div class="qcard"><span class="ql">Жасырын дауыс · <span id="vt"></span></span><h2>Кім штатқа алынбауы керек?</h2></div><div class="olab">Бір адамды таңдаңыз (өзгертуге болады):</div>
@@ -1002,9 +1002,34 @@ function player(code0,b0){
   }
   else if(v.phase==='count')panel=`<div class="pcard"><h2>Дауыстар саналуда…</h2><p class="mut">Хранитель шешімін күтіңіз.</p></div>`;
   else if(v.phase==='out')panel=`<div class="pcard"><h2>${v.outNow.length?'Штатқа алынбады:':'Ешкім шықпады'}</h2><p style="font-size:18px">${v.outNow.map(esc).join(', ')}</p></div>`;
-  else if(v.phase==='test')panel=`<div class="pcard"><h2>Семестрлік сынақтар · 7 оқиға</h2><p class="mut">Орталық кемінде 5 сынақтан өтуі керек. Әр оқиғаның шарты мен нәтижесі төменде көрсетіледі.</p>${v.ev?`<div class="banner ${v.ev.ok?'':'out'}"><b>${v.ev.i+1}. ${esc(v.ev.name)} · ${v.ev.ok?'ӨТТІ':'ӨТПЕДІ'}</b><p>${esc(v.ev.d)}</p><small>Қажет: ${esc(v.ev.need)}</small></div>`:`<p class="mut">Семестр басталды. Сен ${v.inside?'штаттасың':'штаттан тыс қалдың'}.</p>`}<div class="evs">${(v.events||[]).map(e=>`<div class="ev ${e.ok===true?'ok':e.ok===false?'bad':''}"><b>${e.index+1}. ${esc(e.name)}</b><p>${esc(e.d)}</p><small>Қажет: ${esc(e.need)}</small><div class="res">${e.ok===null?'КҮТІЛУДЕ':e.ok?'ӨТТІ':'ӨТПЕДІ'}</div></div>`).join('')}</div></div>`;
+  else if(v.phase==='test')panel=`<div class="pcard"><h2>Семестрлік сынақтар · 7 оқиға</h2><p class="mut">Орталық кемінде 5 сынақтан өтуі керек. Штаттан шыққан ойыншылар да оқиғаларды және олардың сахналарын тек көре алады — ойынға араласа алмайды.</p><div class="stagebox player-event-stage" id="player-event-stage"></div><div id="player-event-stamp"></div>${v.ev?`<div class="banner ${v.ev.ok?'':'out'}"><b>${v.ev.i+1}. ${esc(v.ev.name)} · ${v.ev.ok?'ӨТТІ':'ӨТПЕДІ'}</b><p>${esc(v.ev.d)}</p><small>Қажет: ${esc(v.ev.need)}</small></div>`:`<p class="mut">Семестр басталды. Сен ${v.inside?'штаттасың':'штаттан тыс қалдың'}.</p>`}<div class="evs">${(v.events||[]).map(e=>`<div class="ev ${e.ok===true?'ok':e.ok===false?'bad':''}"><b>${e.index+1}. ${esc(e.name)}</b><p>${esc(e.d)}</p><small>Қажет: ${esc(e.need)}</small><div class="res">${e.ok===null?'КҮТІЛУДЕ':e.ok?'ӨТТІ':'ӨТПЕДІ'}</div></div>`).join('')}</div></div>`;
   const personal=v.phase==='intro'?'':`${secret()}${myCard()}`;
   app.innerHTML=`${stat}${panel}${personal}${rulesBlock}`;
+  if(pStage){pStage.destroy();pStage=null;}
+  if(v.phase==='intro'){
+   const ps=$('#player-stage');
+   if(ps){pStage=new Stage(ps,bunkerScene(STORY.map(t=>['cap',t]),[]),null);pStage.play(0);}
+  }
+  if(v.phase==='test'){
+   const ps=$('#player-event-stage');
+   if(ps){
+    const occ=v.occ||[],steps=[];
+    if(!v.ev)steps.push(['cap','Орталық есігін ашты. Штатта — '+occ.length+' адам. Алда — бір семестр…']);
+    else{
+     steps.push(['cap',v.ev.name+': '+v.ev.d]);
+     if(v.ev.ok){
+      const sv=(v.savers&&v.savers[0])||occ[0];
+      if(sv)steps.push(['emo',sv,'!',500],['say',sv,true]);
+      occ.filter(x=>x!==sv).slice(0,3).forEach(x=>steps.push(['emo',x,'♥',250]));
+     }else if(occ.length){
+      const a=occ[0];steps.push(['emo',a,'?',500],['say',a,'Бұл кімнің функциясы? Бізде ондай маман жоқ…']);
+      occ.slice(1,4).forEach(x=>steps.push(['emo',x,'…',250]));
+     }
+    }
+    pStage=new Stage(ps,bunkerScene(steps,occ),null);
+    pStage.play(0,()=>{const st=$('#player-event-stamp');if(st&&v.ev)st.innerHTML=`<div class="stampx ${v.ev.ok?'ok':'bad'}">${v.ev.ok?'ӨТТІ':'ӨТПЕДІ'}</div>`;});
+   }
+  }
   bindSecret();
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>send({t:'vote',r:v.round,target:b.dataset.p}));
   if(v.phase==='vote'){const end=Date.now()+v.voteEnd;tick=setInterval(()=>{const e=$('#vt');if(e)e.textContent=timeFmt(end-Date.now());},300);}
